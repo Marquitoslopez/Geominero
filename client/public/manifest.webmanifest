@@ -1,0 +1,19 @@
+{
+  "name": "GeoMine Campus Minero",
+  "short_name": "GeoMine",
+  "description": "Campus virtual de la Tecnicatura Superior en Prospección y Exploración Minera.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#172d40",
+  "icons": [
+    {
+      "src": "/geomine-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
