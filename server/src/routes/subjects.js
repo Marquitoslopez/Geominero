@@ -5,8 +5,9 @@ import { protect, allow } from '../middleware/auth.js';
 const r = Router();
 r.use(protect);
 r.get('/', async (req, res) => {
-  const filter = req.user.role === 'student' ? { _id: { $in: req.user.subjects } } : req.user.role === 'teacher' ? { teachers: req.user._id } : {};
-  const rows = await Subject.find({ ...filter, active: true }).populate('teachers', 'name email').sort({ year: 1, semester: 1, name: 1 });
+  // El plan de estudios es visible para todos los usuarios autenticados.
+  // La inscripción y la asignación docente se controlan al consultar materiales y actividades.
+  const rows = await Subject.find({ active: true }).populate('teachers', 'name email').sort({ year: 1, semester: 1, name: 1 });
   res.json(rows);
 });
 r.post('/', allow('admin'), async (req, res) => {
