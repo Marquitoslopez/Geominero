@@ -7,6 +7,7 @@ import auth from './routes/auth.js';
 import subjects from './routes/subjects.js';
 import learning from './routes/learning.js';
 import notifications from './routes/notifications.js';
+import academic from './routes/academic.js';
 
 const app = express();
 const origins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map(x => x.trim());
@@ -21,6 +22,7 @@ app.use('/api/auth', auth);
 app.use('/api/subjects', subjects);
 app.use('/api/learning', learning);
 app.use('/api/notifications', notifications);
+app.use('/api/academic', academic);
 app.use((req, res) => res.status(404).json({ message: 'Ruta no encontrada' }));
 app.use((err, req, res, next) => {
   console.error(err);
