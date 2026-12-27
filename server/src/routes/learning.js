@@ -31,7 +31,12 @@ function uploadToCloudinary(file) {
 
 r.get('/resources', async (req, res) => {
   const filter = req.user.role === 'student' ? { subject: { $in: req.user.subjects }, visible: true } : req.user.role === 'teacher' ? { subject: { $in: req.user.subjects }, visible: true } : {};
-  if (req.query.subject) filter.subject = req.query.subject;
+  if (req.query.subject) {
+    if (req.user.role !== 'admin' && !req.user.subjects.some(id => String(id) === String(req.query.subject))) {
+      return res.status(403).json({ message: 'No tenés acceso a los materiales de esta materia.' });
+    }
+    filter.subject = req.query.subject;
+  }
   const rows = await Resource.find(filter).populate('subject', 'name code year semester').populate('createdBy', 'name').sort({ createdAt: -1 });
   res.json(rows);
 });
@@ -66,7 +71,12 @@ r.delete('/resources/:id', allow('admin', 'teacher'), async (req, res) => {
 });
 r.get('/assignments', async (req, res) => {
   const filter = req.user.role === 'student' ? { subject: { $in: req.user.subjects }, status: 'published' } : req.user.role === 'teacher' ? { createdBy: req.user._id } : {};
-  if (req.query.subject) filter.subject = req.query.subject;
+  if (req.query.subject) {
+    if (req.user.role !== 'admin' && !req.user.subjects.some(id => String(id) === String(req.query.subject))) {
+      return res.status(403).json({ message: 'No tenés acceso a las actividades de esta materia.' });
+    }
+    filter.subject = req.query.subject;
+  }
   const rows = await Assignment.find(filter).populate('subject', 'name code year semester').populate('createdBy', 'name').sort({ createdAt: -1 });
   if (req.user.role !== 'student') return res.json(rows);
   const ids = rows.map(x => x._id);
